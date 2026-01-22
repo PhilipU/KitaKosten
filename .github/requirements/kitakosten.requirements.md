@@ -2,14 +2,6 @@
 
 Kita Kosten is a website which shows the different costs of children care in each district in the federal state Baden-Württemberg in Germany.
 
-## File Structure
-
-- HTML files go to `/html/`
-- Javascript goes to `/js`
-- Data sources go to `/data`
-- Test related files go to `/tests`
-- Scripts and Tools not needed for the website itself (e.g. python scripts to fetch some data) go to `/tools`
-
 ## Layout
 
 - The layout of the website is simple
