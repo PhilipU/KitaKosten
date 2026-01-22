@@ -30,6 +30,7 @@ KitaKosten is a website which shows the different costs of daycare in each distr
 - Per default the most expensive district is on top
 - The table should have no borders and appears seamlessly integrated
 - The font of the table text should be thin
+- By hovering over an table entry the district on the map should be highlighted as well
 
 ## Districts
 

@@ -127,6 +127,7 @@ async function initMap() {
             .enter()
             .append('path')
             .attr('class', 'district')
+            .attr('data-district-name', d => d.properties.name)
             .attr('d', pathGenerator)
             .attr('fill', d => getCostColor(d.properties.costs, minCost, maxCost))
             .on('click', function(event, d) {
@@ -206,11 +207,27 @@ function renderTable(data) {
         let costsText = costs > 0 ? `${costs.toFixed(2)} €` : '-';
         let dateText = date || '-';
         
+        row.setAttribute('data-district-name', name);
         row.innerHTML = `
             <td>${name}</td>
             <td class="cost-cell">${costsText}</td>
             <td class="date-cell">${dateText}</td>
         `;
+        
+        // Add hover event listeners to highlight district on map
+        row.addEventListener('mouseenter', () => {
+            const district = document.querySelector(`.district[data-district-name="${name}"]`);
+            if (district) {
+                district.classList.add('highlighted');
+            }
+        });
+        
+        row.addEventListener('mouseleave', () => {
+            const district = document.querySelector(`.district[data-district-name="${name}"]`);
+            if (district) {
+                district.classList.remove('highlighted');
+            }
+        });
         
         tbody.appendChild(row);
     });
@@ -291,7 +308,6 @@ function hideTooltip() {
 function makeDraggable() {
     const tableContainer = document.getElementById('table-container');
     const tableHeader = document.getElementById('table-header');
-    const closeBtn = document.getElementById('close-table');
     
     let isDragging = false;
     let currentX;
@@ -300,12 +316,6 @@ function makeDraggable() {
     let initialY;
     let xOffset = 0;
     let yOffset = 0;
-
-    // Close button functionality
-    closeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        tableContainer.style.display = 'none';
-    });
 
     // Drag functionality
     tableHeader.addEventListener('mousedown', dragStart);
