@@ -7,6 +7,7 @@ Kita Kosten is a website which shows the different costs of children care in eac
 - HTML files go to `/html/`
 - Javascript goes to `/js`
 - Data sources go to `/data`
+- Test related files go to `/tests`
 
 ## Layout
 
@@ -42,3 +43,7 @@ Kita Kosten is a website which shows the different costs of children care in eac
 ## Data Source
 
 - Data source is used later - ignore for now
+
+## Testing
+
+- For testing a local webserver must be run

@@ -1,0 +1,27 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Local Webserver",
+			"type": "shell",
+			"command": "python -m http.server 8000",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Open in Browser",
+			"type": "shell",
+			"command": "start http://localhost:8000/html/index.html",
+			"windows": {
+				"command": "start http://localhost:8000/html/index.html"
+			},
+			"linux": {
+				"command": "xdg-open http://localhost:8000/html/index.html"
+			},
+			"osx": {
+				"command": "open http://localhost:8000/html/index.html"
+			},
+			"problemMatcher": []
+		}
+	]
+}

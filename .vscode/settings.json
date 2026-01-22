@@ -1,0 +1,14 @@
+{
+    "VsCodeTaskButtons.tasks": [
+        {
+            "label": "🌐 Start Local Webserver",
+            "task": "Start Local Webserver",
+            "tooltip": "Start Local Webserver",
+        },
+        {
+            "label": "🌐 Open in Browser",
+            "task": "Open in Browser",
+            "tooltip": "Open in webbrowser"
+        }
+    }
+}
