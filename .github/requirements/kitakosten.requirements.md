@@ -1,6 +1,6 @@
 # Requirements for KitaKosten Website
 
-KitaKosten is a website which shows the different costs of daycare in each district in the federal state Baden-Württemberg in Germany.
+KitaKosten is a website which shows the different costs of daycare in each district (city or landkreis) in the federal state Baden-Württemberg in Germany.
 
 ## Layout
 
@@ -10,7 +10,7 @@ KitaKosten is a website which shows the different costs of daycare in each distr
 - The user can click on each district
 - Clicking or hovering over a district will open a tooltip
 - On the right side of the map a table with all district daycare costs are shown
-- There is a page title "Kita Preise in Baden-Württemberg"
+- There is a page title "Kita Preise im Raum Stuttgart"
 - No Footer
 
 ## Map
@@ -34,6 +34,7 @@ KitaKosten is a website which shows the different costs of daycare in each distr
 
 ## Districts
 
+- District can be a Landkreis, Stadtkreis or city, towns. Depending how granular the daycare costs are handled int the region
 - If no daycare costs are available for the district (data source contains costs = 0) the district is shown as light-gray
 - If costs are available the district is shown in a pastel color showing how expensive compared to other districts the costs are
 - From green = cheap to red = expensive
