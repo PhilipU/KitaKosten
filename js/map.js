@@ -29,10 +29,15 @@ async function loadDistrictCosts(districtName) {
 // Get the latest cost entry from the costs array
 function getLatestCost(costData) {
     if (!costData || !costData['daycare-costs'] || costData['daycare-costs'].length === 0) {
-        return { costs: 0, date: null };
+        return { costs: 0, date: null, source: null };
     }
     // Return the last entry (most recent)
-    return costData['daycare-costs'][costData['daycare-costs'].length - 1];
+    const latestEntry = costData['daycare-costs'][costData['daycare-costs'].length - 1];
+    return {
+        costs: latestEntry.costs || 0,
+        date: latestEntry.date || null,
+        source: latestEntry.source || null
+    };
 }
 
 // Get color based on cost (green = cheap, yellow = median, orange/red = expensive)
@@ -99,6 +104,7 @@ async function initMap() {
             const latestCost = getLatestCost(costDataArray[i]);
             feature.properties.costs = latestCost.costs;
             feature.properties.date = latestCost.date;
+            feature.properties.source = latestCost.source;
         });
         
         // Calculate min and max costs (excluding 0)
@@ -278,6 +284,7 @@ function showTooltip(event, districtData) {
     const name = districtData.properties.name;
     const costs = districtData.properties.costs;
     const date = districtData.properties.date;
+    const source = districtData.properties.source;
     
     let content = `<strong>${name}</strong><br>`;
     
@@ -286,6 +293,9 @@ function showTooltip(event, districtData) {
     } else {
         content += `Kosten: ${costs.toFixed(2)} €<br>`;
         content += `Stand: ${date}`;
+        if (source) {
+            content += `<br><a href="${source}" target="_blank" style="color: #0066cc; font-size: 11px; text-decoration: none;">${source}</a> <span style="color: #888; font-size: 10px;">(zum öffnen klicken)</span>`;
+        }
     }
     
     tooltip.html(content)

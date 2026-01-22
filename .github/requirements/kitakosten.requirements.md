@@ -44,6 +44,7 @@ KitaKosten is a website which shows the different costs of daycare in each distr
 - The current daycare costs in EUR (€) are shown
 - The last update date when the costs are fetched are shown
 - When the costs from the data source is 0 ther should be an information "Keine Preise verfügbar"
+- The source of the costs data should be shown also in the tooltip (URL)
 
 ## Style
 
@@ -77,7 +78,8 @@ KitaKosten is a website which shows the different costs of daycare in each distr
         "daycare-costs": [
             {
                 "costs": 0,
-                "date": "%TODAY%"
+                "date": "%TODAY%",
+                "source": "",
             }
         ]
     }

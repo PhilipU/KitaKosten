@@ -3,7 +3,8 @@
     "daycare-costs": [
         {
             "costs": 578,
-            "date": "2026-01-22"
+            "date": "2026-01-22",
+            "source": "https://www.landkreis-heilbronn.de"
         }
     ]
 }
