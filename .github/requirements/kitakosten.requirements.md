@@ -88,6 +88,16 @@ KitaKosten is a website which shows the different costs of daycare in each distr
     }
     ```
 
+## Real Data Acquisition
+
+- Each data fetcher is written in `python`
+- For each district a fetcher script is written in `/tools/fetcher/` e.g. `/tools/fetcher/stuttgart.json`
+- The name of the fetcher script equals the name of the corresponding data JSON in `/data/districts/`
+- For each district the source of the daycare costs must be researched (e.g. district web page)
+- The fetcher then implements a automatic way to read the district daycare costs and adds the costs to the data JSON of that district
+- The data JSON of the district only contains one data set per day (to limit the history length)
+- If there are already data for the same day the old data for this day is overwritten
+
 ## Testing
 
 - For testing, a local webserver must be run
