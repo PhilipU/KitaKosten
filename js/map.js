@@ -12,16 +12,15 @@ async function initMap() {
 
     try {
         // Load district data
-        const data = await d3.json('../data/districts.json');
+        const data = await d3.json(`../data/districts.json?v=${Date.now()}`);
         
-        // Create projection for Baden-Württemberg
-        // Center approximately at the center of Baden-Württemberg
-        const projection = d3.geoMercator()
-            .center([9.0, 48.5])
-            .scale(10000)
-            .translate([width / 2, height / 2]);
-
-        const pathGenerator = d3.geoPath().projection(projection);
+        // Create projection using geoIdentity with fitSize for proper scaling
+        const projection = d3.geoIdentity()
+            .reflectY(true)  // Flip Y-axis since SVG Y increases downward
+            .fitSize([width, height], data);  // Automatically scale to fit viewBox
+        
+        const pathGenerator = d3.geoPath()
+            .projection(projection);
 
         // Create a group for districts
         const districtsGroup = svg.append('g')
@@ -49,11 +48,8 @@ async function initMap() {
                 hideTooltip();
             });
 
-        // Draw state border (outline of all districts combined)
-        const stateBorder = svg.append('path')
-            .datum(data)
-            .attr('class', 'state-border')
-            .attr('d', pathGenerator);
+        // Draw state border (simple approach: draw border around all districts group)
+        // No separate state border path needed since district borders define the state
 
     } catch (error) {
         console.error('Error loading district data:', error);

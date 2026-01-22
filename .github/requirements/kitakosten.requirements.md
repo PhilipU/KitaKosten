@@ -47,3 +47,8 @@ Kita Kosten is a website which shows the different costs of children care in eac
 ## Testing
 
 - For testing a local webserver must be run
+- Playwright ui tests must be implemented
+
+## UI Testing
+
+- Check if each district can be clicked
