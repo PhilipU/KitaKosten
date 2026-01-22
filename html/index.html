@@ -250,9 +250,27 @@
         .modal-button-secondary:hover {
             background-color: #d0d0d0;
         }
+
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(255, 235, 59, 0.9);
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 400;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            z-index: 3000;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
+    <div class="watermark">⚠️ Alle angegebenen Preise sind aktuell nur Beispieldaten zur Demonstration</div>
     <h1>Kita Preise in Baden-Württemberg</h1>
     <div id="content-container">
         <div id="map-container">
