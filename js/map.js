@@ -137,7 +137,13 @@ async function initMap() {
             .attr('d', pathGenerator)
             .attr('fill', d => getCostColor(d.properties.costs, minCost, maxCost))
             .on('click', function(event, d) {
-                showTooltip(event, d);
+                event.stopPropagation();
+                const source = d.properties.source;
+                if (source) {
+                    showSourceModal(d.properties.name, source);
+                } else {
+                    showTooltip(event, d);
+                }
             })
             .on('mouseenter', function(event, d) {
                 d3.select(this).classed('highlighted', true);
@@ -370,4 +376,50 @@ function makeDraggable() {
 document.addEventListener('DOMContentLoaded', () => {
     initMap();
     makeDraggable();
+    setupModal();
 });
+
+// Modal dialog functions
+function setupModal() {
+    const modal = document.getElementById('source-modal');
+    const openBtn = document.getElementById('modal-open');
+    const cancelBtn = document.getElementById('modal-cancel');
+    
+    // Close modal on cancel
+    cancelBtn.addEventListener('click', () => {
+        modal.classList.remove('visible');
+    });
+    
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.remove('visible');
+        }
+    });
+    
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('visible')) {
+            modal.classList.remove('visible');
+        }
+    });
+}
+
+function showSourceModal(districtName, sourceUrl) {
+    const modal = document.getElementById('source-modal');
+    const message = document.getElementById('modal-message');
+    const openBtn = document.getElementById('modal-open');
+    
+    message.textContent = `Die Kosten der Kita Preise für ${districtName} wurden aus folgender Quelle ermittelt. Möchten sie diese Seite aufrufen?`;
+    
+    // Remove old click handler and add new one
+    const newOpenBtn = openBtn.cloneNode(true);
+    openBtn.parentNode.replaceChild(newOpenBtn, openBtn);
+    
+    newOpenBtn.addEventListener('click', () => {
+        window.open(sourceUrl, '_blank');
+        modal.classList.remove('visible');
+    });
+    
+    modal.classList.add('visible');
+}
