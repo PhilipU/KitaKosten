@@ -35,7 +35,7 @@ function getLatestCost(costData) {
     return costData['daycare-costs'][costData['daycare-costs'].length - 1];
 }
 
-// Get color based on cost (green = cheap, red = expensive)
+// Get color based on cost (green = cheap, yellow = median, orange/red = expensive)
 function getCostColor(cost, minCost, maxCost) {
     if (cost === 0) {
         return '#d3d3d3'; // Light gray for no data
@@ -44,10 +44,29 @@ function getCostColor(cost, minCost, maxCost) {
     // Normalize cost to 0-1 range
     const normalized = (cost - minCost) / (maxCost - minCost);
     
-    // Interpolate between green (#90ee90) and red (#ffb3b3)
-    const r = Math.round(144 + normalized * (255 - 144));
-    const g = Math.round(238 - normalized * (238 - 179));
-    const b = Math.round(144 - normalized * (144 - 179));
+    // Color stops: green -> yellow -> orange -> red
+    // Use piecewise interpolation for better color spread
+    let r, g, b;
+    
+    if (normalized < 0.33) {
+        // Green to Yellow (0-0.33)
+        const t = normalized / 0.33;
+        r = Math.round(144 + t * (255 - 144));  // 144 -> 255
+        g = Math.round(238 - t * (238 - 255));  // 238 -> 255
+        b = Math.round(144 - t * (144 - 150));  // 144 -> 150
+    } else if (normalized < 0.67) {
+        // Yellow to Orange (0.33-0.67)
+        const t = (normalized - 0.33) / 0.34;
+        r = 255;                                 // 255 -> 255
+        g = Math.round(255 - t * (255 - 200));  // 255 -> 200
+        b = Math.round(150 - t * (150 - 150));  // 150 -> 150
+    } else {
+        // Orange to Red (0.67-1.0)
+        const t = (normalized - 0.67) / 0.33;
+        r = 255;                                 // 255 -> 255
+        g = Math.round(200 - t * (200 - 179));  // 200 -> 179
+        b = Math.round(150 - t * (150 - 179));  // 150 -> 179
+    }
     
     return `rgb(${r}, ${g}, ${b})`;
 }
