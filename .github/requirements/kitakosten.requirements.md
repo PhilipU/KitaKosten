@@ -46,7 +46,7 @@ KitaKosten is a website which shows the different costs of daycare in each distr
 - When the costs from the data source is 0 ther should be an information "Keine Preise verfügbar"
 - The source of the costs data should be shown also in the tooltip (URL)
 - When the user clicks on a district they should be asked if they want to open the URL of the source
-- The question text should be: "Die Kosten der Kita Preise für %DISTRICT% wurden aus folgender Quelle ermittelt. Möchten sie diese Seite aufrufen?"
+- The question text should be: "Die Kosten der Kita Preise für %DISTRICT% wurden aus folgender Quelle ermittelt:\n%SOURCE-URL%\nMöchten sie diese Seite aufrufen?"
 - If answered with "Seite Öffnen" the source URL should be opened in a new browser TAB
 
 ## Style

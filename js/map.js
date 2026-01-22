@@ -410,7 +410,8 @@ function showSourceModal(districtName, sourceUrl) {
     const message = document.getElementById('modal-message');
     const openBtn = document.getElementById('modal-open');
     
-    message.textContent = `Die Kosten der Kita Preise für ${districtName} wurden aus folgender Quelle ermittelt. Möchten sie diese Seite aufrufen?`;
+    // Set message with line breaks using innerHTML for proper formatting
+    message.innerHTML = `Die Kosten der Kita Preise für ${districtName} wurden aus folgender Quelle ermittelt:<br><br><strong>${sourceUrl}</strong><br><br>Möchten sie diese Seite aufrufen?`;
     
     // Remove old click handler and add new one
     const newOpenBtn = openBtn.cloneNode(true);
