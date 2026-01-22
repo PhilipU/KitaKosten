@@ -22,6 +22,18 @@
 				"command": "open http://localhost:8000/html/index.html"
 			},
 			"problemMatcher": []
+		},
+		{
+			"label": "Run Tests (Headless)",
+			"type": "npm",
+			"script": "test",
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Tests (Browser)",
+			"type": "shell",
+			"command": "npx playwright test --headed",
+			"problemMatcher": []
 		}
 	]
 }

@@ -8,7 +8,15 @@
         {
             "label": "🌐 Open in Browser",
             "task": "Open in Browser",
-            "tooltip": "Open in webbrowser"
-        }
+            "tooltip": "Open in webbrowser"        },
+        {
+            "label": "🧪 Run Tests (Headless)",
+            "task": "Run Tests (Headless)",
+            "tooltip": "Run Playwright tests in headless mode"
+        },
+        {
+            "label": "🧪 Run Tests (Browser)",
+            "task": "Run Tests (Browser)",
+            "tooltip": "Run Playwright tests with visible browser"        }
     }
 }
