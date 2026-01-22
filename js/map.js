@@ -134,14 +134,14 @@ async function initMap() {
                 showTooltip(event, d);
             })
             .on('mouseenter', function(event, d) {
-                d3.select(this).style('opacity', '0.7');
+                d3.select(this).classed('highlighted', true);
                 showTooltip(event, d);
             })
             .on('mousemove', function(event, d) {
                 updateTooltipPosition(event);
             })
             .on('mouseleave', function(event, d) {
-                d3.select(this).style('opacity', '');
+                d3.select(this).classed('highlighted', false);
                 hideTooltip();
             });
 
