@@ -1,3 +1,7 @@
+---
+applyTo: '**/*.*'
+---
+
 # General Instructions
 
 ## Language

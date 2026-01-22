@@ -13,12 +13,21 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #fafafa;
+            background-color: #ffffff;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 300;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
         }
 
         #map-container {
@@ -28,7 +37,6 @@
             max-height: 900px;
             background-color: #ffffff;
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         svg {
@@ -76,6 +84,7 @@
     </style>
 </head>
 <body>
+    <h1>Kita Preise in Baden-Württemberg</h1>
     <div id="map-container">
         <svg id="map"></svg>
     </div>

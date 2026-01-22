@@ -1,6 +1,6 @@
 # Requirements for KitaKosten Website
 
-Kita Kosten is a website which shows the different costs of children care in each district in the federal state Baden-Württemberg in Germany.
+KitaKosten is a website which shows the different costs of childcare in each district in the federal state Baden-Württemberg in Germany.
 
 ## Layout
 
@@ -8,8 +8,8 @@ Kita Kosten is a website which shows the different costs of children care in eac
 - The page shows a map of Baden-Württemberg with the borders of the districts
 - No road or other map content is shown - just the borders of the districts
 - The user can click on each district
-- On click of a district will open a tooltip with the name of the district
-- No Header
+- Clicking on a district will open a tooltip with the name of the district
+- There is a page title "Kita Preise in Baden-Württemberg"
 - No Footer
 
 ## Map
@@ -24,6 +24,8 @@ Kita Kosten is a website which shows the different costs of children care in eac
 - Pastel colors are used
 - The website is very bright and friendly
 - Minimalist design, thin lines, small font
+- The background behind the map is completely white on the whole page
+- The page title is just a large text in a slim font without special background
 
 ## Distribution
 
@@ -31,7 +33,7 @@ Kita Kosten is a website which shows the different costs of children care in eac
 
 ## Dynamic content
 
-- Javascript can be used for dynamic content presentation
+- JavaScript can be used for dynamic content presentation
 
 ## Data Source
 
@@ -39,8 +41,8 @@ Kita Kosten is a website which shows the different costs of children care in eac
 
 ## Testing
 
-- For testing a local webserver must be run
-- Playwright ui tests must be implemented
+- For testing, a local webserver must be run
+- Playwright UI tests must be implemented
 
 ## UI Testing
 
