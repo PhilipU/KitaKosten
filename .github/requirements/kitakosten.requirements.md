@@ -1,6 +1,6 @@
 # Requirements for KitaKosten Website
 
-KitaKosten is a website which shows the different costs of childcare in each district in the federal state Baden-Württemberg in Germany.
+KitaKosten is a website which shows the different costs of daycare in each district in the federal state Baden-Württemberg in Germany.
 
 ## Layout
 
@@ -8,7 +8,7 @@ KitaKosten is a website which shows the different costs of childcare in each dis
 - The page shows a map of Baden-Württemberg with the borders of the districts
 - No road or other map content is shown - just the borders of the districts
 - The user can click on each district
-- Clicking on a district will open a tooltip with the name of the district
+- Clicking or hovering over a district will open a tooltip
 - There is a page title "Kita Preise in Baden-Württemberg"
 - No Footer
 
@@ -18,6 +18,19 @@ KitaKosten is a website which shows the different costs of childcare in each dis
 - The contour of the state is shown as a dark gray line
 - The contour of each district is shown as a light gray line
 - The contours are accurate polygon shapes
+
+## Districts
+
+- If no daycare costs are available for the district (data source contains costs = 0) the district is shown as light-gray
+- If costs are available the district is shown in a pastel color showing how expensive compared to other districts the costs are
+- From green = cheap to red = expensive
+
+## Tooltip
+
+- The tooltip by clicking on a district will show the Name of the District
+- The current daycare costs in EUR (€) are shown
+- The last update date when the costs are fetched are shown
+- When the costs from the data source is 0 ther should be an information "Keine Preise verfügbar"
 
 ## Style
 
@@ -38,6 +51,24 @@ KitaKosten is a website which shows the different costs of childcare in each dis
 ## Data Source
 
 - Data source is used to store the polygon coordinates for each district
+- For each district a JSON file exists in the folder `/data/districts/`
+- The name of the JSON file is the name of the district in lower case with ASCII characters only (e.g. ö -> oe)
+- The JSON file of each district contains additional information for this district
+- Part of the additional information are the costs of child daycare
+- The costs are stored as an array due to historical data
+- When creating the file for each district the following template should be used. The variables must be replaced by real data
+
+    ```json
+    {
+        "name": "%DISTRICT-NAME%",
+        "daycare-costs": [
+            {
+                "costs": 0,
+                "date": "%TODAY%"
+            }
+        ]
+    }
+    ```
 
 ## Testing
 

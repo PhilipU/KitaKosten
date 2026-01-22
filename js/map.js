@@ -1,3 +1,57 @@
+// Function to convert district name to ASCII filename
+function toAsciiFilename(name) {
+    return name
+        .toLowerCase()
+        .replace(/ä/g, 'ae')
+        .replace(/ö/g, 'oe')
+        .replace(/ü/g, 'ue')
+        .replace(/ß/g, 'ss')
+        .replace(/\s+/g, '-')
+        .replace(/[()]/g, '');
+}
+
+// Load district cost data
+async function loadDistrictCosts(districtName) {
+    try {
+        const filename = toAsciiFilename(districtName);
+        const response = await fetch(`../data/districts/${filename}.json?v=${Date.now()}`);
+        if (!response.ok) {
+            console.warn(`Could not load cost data for ${districtName}`);
+            return null;
+        }
+        return await response.json();
+    } catch (error) {
+        console.warn(`Error loading cost data for ${districtName}:`, error);
+        return null;
+    }
+}
+
+// Get the latest cost entry from the costs array
+function getLatestCost(costData) {
+    if (!costData || !costData['daycare-costs'] || costData['daycare-costs'].length === 0) {
+        return { costs: 0, date: null };
+    }
+    // Return the last entry (most recent)
+    return costData['daycare-costs'][costData['daycare-costs'].length - 1];
+}
+
+// Get color based on cost (green = cheap, red = expensive)
+function getCostColor(cost, minCost, maxCost) {
+    if (cost === 0) {
+        return '#d3d3d3'; // Light gray for no data
+    }
+    
+    // Normalize cost to 0-1 range
+    const normalized = (cost - minCost) / (maxCost - minCost);
+    
+    // Interpolate between green (#90ee90) and red (#ffb3b3)
+    const r = Math.round(144 + normalized * (255 - 144));
+    const g = Math.round(238 - normalized * (238 - 179));
+    const b = Math.round(144 - normalized * (144 - 179));
+    
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
 // Load district data and render the map
 async function initMap() {
     const width = 900;
@@ -11,8 +65,30 @@ async function initMap() {
     const tooltip = d3.select('#tooltip');
 
     try {
-        // Load district data
+        // Load district geometry data
         const data = await d3.json(`../data/districts.json?v=${Date.now()}`);
+        
+        // Load cost data for all districts
+        const costDataPromises = data.features.map(f => 
+            loadDistrictCosts(f.properties.name)
+        );
+        const costDataArray = await Promise.all(costDataPromises);
+        
+        // Merge cost data with geometry data
+        data.features.forEach((feature, i) => {
+            feature.properties.costData = costDataArray[i];
+            const latestCost = getLatestCost(costDataArray[i]);
+            feature.properties.costs = latestCost.costs;
+            feature.properties.date = latestCost.date;
+        });
+        
+        // Calculate min and max costs (excluding 0)
+        const costsWithData = data.features
+            .map(f => f.properties.costs)
+            .filter(c => c > 0);
+        
+        const minCost = costsWithData.length > 0 ? Math.min(...costsWithData) : 0;
+        const maxCost = costsWithData.length > 0 ? Math.max(...costsWithData) : 0;
         
         // Create projection using geoIdentity with fitSize for proper scaling
         const projection = d3.geoIdentity()
@@ -33,18 +109,19 @@ async function initMap() {
             .append('path')
             .attr('class', 'district')
             .attr('d', pathGenerator)
+            .attr('fill', d => getCostColor(d.properties.costs, minCost, maxCost))
             .on('click', function(event, d) {
-                showTooltip(event, d.properties.name);
+                showTooltip(event, d);
             })
             .on('mouseenter', function(event, d) {
-                d3.select(this).style('fill', '#b8d8e4');
-                showTooltip(event, d.properties.name);
+                d3.select(this).style('opacity', '0.7');
+                showTooltip(event, d);
             })
             .on('mousemove', function(event, d) {
                 updateTooltipPosition(event);
             })
             .on('mouseleave', function(event, d) {
-                d3.select(this).style('fill', '');
+                d3.select(this).style('opacity', '');
                 hideTooltip();
             });
 
@@ -57,9 +134,22 @@ async function initMap() {
 }
 
 // Tooltip functions
-function showTooltip(event, text) {
+function showTooltip(event, districtData) {
     const tooltip = d3.select('#tooltip');
-    tooltip.text(text)
+    const name = districtData.properties.name;
+    const costs = districtData.properties.costs;
+    const date = districtData.properties.date;
+    
+    let content = `<strong>${name}</strong><br>`;
+    
+    if (costs === 0 || !date) {
+        content += 'Keine Preise verfügbar';
+    } else {
+        content += `Kosten: ${costs.toFixed(2)} €<br>`;
+        content += `Stand: ${date}`;
+    }
+    
+    tooltip.html(content)
         .classed('visible', true);
     updateTooltipPosition(event);
 }
