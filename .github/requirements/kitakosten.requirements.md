@@ -9,6 +9,7 @@ KitaKosten is a website which shows the different costs of daycare in each distr
 - No road or other map content is shown - just the borders of the districts
 - The user can click on each district
 - Clicking or hovering over a district will open a tooltip
+- On the right side of the map a table with all district daycare costs are shown
 - There is a page title "Kita Preise in Baden-Württemberg"
 - No Footer
 
@@ -18,6 +19,17 @@ KitaKosten is a website which shows the different costs of daycare in each distr
 - The contour of the state is shown as a dark gray line
 - The contour of each district is shown as a light gray line
 - The contours are accurate polygon shapes
+
+## Table
+
+- Right side of the map a table is shown
+- The table has a column for district name
+- The table has a column for daycare costs
+- The table has a column for the daycare costs date
+- The table is sortable
+- Per default the most expensive district is on top
+- The table should have no borders and appears seamlessly integrated
+- The font of the table text should be thin
 
 ## Districts
 

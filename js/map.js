@@ -147,9 +147,112 @@ async function initMap() {
         // Draw state border (simple approach: draw border around all districts group)
         // No separate state border path needed since district borders define the state
 
+        // Populate table with district data
+        populateTable(data.features);
+
     } catch (error) {
         console.error('Error loading district data:', error);
     }
+}
+
+// Table functionality
+let currentSort = { column: 'costs', order: 'desc' };
+
+function populateTable(features) {
+    // Sort data by costs descending (default)
+    const sortedData = [...features].sort((a, b) => {
+        return sortData(a, b, 'costs', 'desc');
+    });
+    
+    renderTable(sortedData);
+    setupSortHandlers(features);
+}
+
+function sortData(a, b, column, order) {
+    let aVal, bVal;
+    
+    switch(column) {
+        case 'name':
+            aVal = a.properties.name;
+            bVal = b.properties.name;
+            break;
+        case 'costs':
+            aVal = a.properties.costs;
+            bVal = b.properties.costs;
+            break;
+        case 'date':
+            aVal = a.properties.date || '';
+            bVal = b.properties.date || '';
+            break;
+    }
+    
+    if (order === 'asc') {
+        return aVal > bVal ? 1 : aVal < bVal ? -1 : 0;
+    } else {
+        return aVal < bVal ? 1 : aVal > bVal ? -1 : 0;
+    }
+}
+
+function renderTable(data) {
+    const tbody = document.getElementById('table-body');
+    tbody.innerHTML = '';
+    
+    data.forEach(feature => {
+        const row = document.createElement('tr');
+        const name = feature.properties.name;
+        const costs = feature.properties.costs;
+        const date = feature.properties.date;
+        
+        let costsText = costs > 0 ? `${costs.toFixed(2)} €` : '-';
+        let dateText = date || '-';
+        
+        row.innerHTML = `
+            <td>${name}</td>
+            <td class="cost-cell">${costsText}</td>
+            <td class="date-cell">${dateText}</td>
+        `;
+        
+        tbody.appendChild(row);
+    });
+}
+
+function setupSortHandlers(features) {
+    const headers = document.querySelectorAll('th.sortable');
+    
+    // Set initial sort indicator
+    updateSortIndicators();
+    
+    headers.forEach(header => {
+        header.addEventListener('click', () => {
+            const column = header.dataset.column;
+            
+            // Toggle order if same column, otherwise default to desc for costs, asc for others
+            if (currentSort.column === column) {
+                currentSort.order = currentSort.order === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSort.column = column;
+                currentSort.order = column === 'costs' ? 'desc' : 'asc';
+            }
+            
+            // Sort and render
+            const sortedData = [...features].sort((a, b) => {
+                return sortData(a, b, currentSort.column, currentSort.order);
+            });
+            
+            renderTable(sortedData);
+            updateSortIndicators();
+        });
+    });
+}
+
+function updateSortIndicators() {
+    const headers = document.querySelectorAll('th.sortable');
+    headers.forEach(header => {
+        header.classList.remove('sort-asc', 'sort-desc');
+        if (header.dataset.column === currentSort.column) {
+            header.classList.add(currentSort.order === 'asc' ? 'sort-asc' : 'sort-desc');
+        }
+    });
 }
 
 // Tooltip functions
@@ -184,5 +287,67 @@ function hideTooltip() {
     tooltip.classed('visible', false);
 }
 
+// Make table container draggable
+function makeDraggable() {
+    const tableContainer = document.getElementById('table-container');
+    const tableHeader = document.getElementById('table-header');
+    const closeBtn = document.getElementById('close-table');
+    
+    let isDragging = false;
+    let currentX;
+    let currentY;
+    let initialX;
+    let initialY;
+    let xOffset = 0;
+    let yOffset = 0;
+
+    // Close button functionality
+    closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tableContainer.style.display = 'none';
+    });
+
+    // Drag functionality
+    tableHeader.addEventListener('mousedown', dragStart);
+    document.addEventListener('mousemove', drag);
+    document.addEventListener('mouseup', dragEnd);
+
+    function dragStart(e) {
+        initialX = e.clientX - xOffset;
+        initialY = e.clientY - yOffset;
+
+        if (e.target === tableHeader || e.target.parentElement === tableHeader) {
+            isDragging = true;
+        }
+    }
+
+    function drag(e) {
+        if (isDragging) {
+            e.preventDefault();
+            
+            currentX = e.clientX - initialX;
+            currentY = e.clientY - initialY;
+
+            xOffset = currentX;
+            yOffset = currentY;
+
+            setTranslate(currentX, currentY, tableContainer);
+        }
+    }
+
+    function dragEnd(e) {
+        initialX = currentX;
+        initialY = currentY;
+        isDragging = false;
+    }
+
+    function setTranslate(xPos, yPos, el) {
+        el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`;
+    }
+}
+
 // Initialize map when page loads
-document.addEventListener('DOMContentLoaded', initMap);
+document.addEventListener('DOMContentLoaded', () => {
+    initMap();
+    makeDraggable();
+});

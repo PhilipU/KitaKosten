@@ -16,7 +16,6 @@
             background-color: #ffffff;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 20px;
@@ -30,13 +29,134 @@
             text-align: center;
         }
 
-        #map-container {
+        #content-container {
+            display: flex;
+            gap: 30px;
             width: 100%;
-            max-width: 900px;
-            height: 90vh;
-            max-height: 900px;
+            max-width: 1400px;
+            align-items: flex-start;
+        }
+
+        #map-container {
+            flex: 1;
+            max-width: 1400px;
+            height: 80vh;
+            max-height: 800px;
             background-color: #ffffff;
+        }
+
+        #table-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 400px;
+            max-height: 70vh;
+            background-color: #ffffff;
+            border: 1px solid #d0d0d0;
             border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 1000;
+        }
+
+        #table-header {
+            background-color: #f5f5f5;
+            padding: 2px 2px;
+            cursor: move;
+            user-select: none;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 500;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #table-header:active {
+            cursor: grabbing;
+        }
+
+        #table-content {
+            max-height: calc(70vh - 45px);
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #666;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .close-btn:hover {
+            background-color: #e0e0e0;
+            color: #000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px 8px;
+            font-weight: 400;
+            color: #555;
+            cursor: pointer;
+            user-select: none;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th:hover {
+            color: #000;
+        }
+
+        th.sortable::after {
+            content: ' ↕';
+            opacity: 0.3;
+        }
+
+        th.sort-asc::after {
+            content: ' ↑';
+            opacity: 1;
+        }
+
+        th.sort-desc::after {
+            content: ' ↓';
+            opacity: 1;
+        }
+
+        td {
+            padding: 8px;
+            color: #333;
+        }
+
+        tr {
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .cost-cell {
+            text-align: right;
+        }
+
+        .date-cell {
+            color: #888;
+            font-size: 11px;
         }
 
         svg {
@@ -80,8 +200,29 @@
 </head>
 <body>
     <h1>Kita Preise in Baden-Württemberg</h1>
-    <div id="map-container">
-        <svg id="map"></svg>
+    <div id="content-container">
+        <div id="map-container">
+            <svg id="map"></svg>
+        </div>
+        <div id="table-container">
+            <div id="table-header">
+                <span></span>
+                <button class="close-btn" id="close-table" title="Schließen">×</button>
+            </div>
+            <div id="table-content">
+                <table id="costs-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-column="name">Landkreis</th>
+                            <th class="sortable cost-cell" data-column="costs">Kosten</th>
+                            <th class="sortable date-cell" data-column="date">Stand</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
     <div id="tooltip" class="tooltip"></div>
 
