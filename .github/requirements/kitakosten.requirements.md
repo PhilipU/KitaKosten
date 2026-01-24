@@ -10,7 +10,7 @@ KitaKosten is a website which shows the different costs of daycare in each distr
 - The user can click on each district
 - Clicking or hovering over a district will open a tooltip
 - On the right side of the map a table with all district daycare costs are shown
-- There is a page title "Kita Preise im Raum Stuttgart"
+- There is a page title
 - No Footer
 
 ## Map
